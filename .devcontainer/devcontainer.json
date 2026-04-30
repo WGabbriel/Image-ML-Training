@@ -1,0 +1,26 @@
+{
+  "name": "ML Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "runArgs": [
+    "--cpus=15",
+    "--memory=24g"
+  ],
+  "mounts": [
+    "source=${localWorkspaceFolder}/dataset,target=/dataset,type=bind",
+    "source=${localWorkspaceFolder}/output,target=/output,type=bind",
+    "source=${localWorkspaceFolder}/densenet-121.ipynb,target=/workspace/densenet-121.ipynb,type=bind"
+  ],
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "echo 'Container setup complete!'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  }
+}
